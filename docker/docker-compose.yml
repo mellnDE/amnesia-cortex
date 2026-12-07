@@ -1,0 +1,60 @@
+services:
+  cortex-hub:
+    build:
+      context: ..
+      dockerfile: docker/hub/Dockerfile
+    container_name: cortex-hub
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      TZ: Europe/Berlin
+      DATA_DIR: /data
+      # Optional: festes Initial-Token für Amnesia (#/m/cortex/settings), mindestens 16 Zeichen.
+      # Ohne Angabe generiert der Hub beim allerersten Start einmalig ein sicheres Token im Log.
+      # HUB_BOOTSTRAP_TOKEN: "ctx_ui_dein_geheimes_token"
+    volumes:
+      - ./data:/data
+
+  # Optional: Automatisches HTTPS-Zertifikat via Caddy (erforderlich, weil Amnesias ModuleProxy nur öffentliche HTTPS-Domains erlaubt)
+  # Start: docker compose --profile tls up -d
+  caddy:
+    profiles: ["tls"]
+    image: caddy:2
+    container_name: cortex-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - cortex-hub
+
+  # Optional: Cloud-Git-Worker für isolierte Git-Workspaces direkt auf dem Server / in der Cloud
+  # Start: docker compose --profile cloud up -d
+  cortex-cloud-worker:
+    profiles: ["cloud"]
+    build:
+      context: ..
+      dockerfile: docker/cloud-worker/Dockerfile
+    container_name: cortex-cloud-worker
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Berlin
+      CLOUD_DATA_DIR: /workspaces
+      CORTEX_HUB_URL: http://cortex-hub:8787
+      # Nach „pair“ aus cloud-worker.json übernehmen oder als ENV übergeben:
+      # CORTEX_NODE_ID: "node_..."
+      # CORTEX_NODE_TOKEN: "ctx_node_..."
+      # CORTEX_NODE_NAME: "Cloud Git Runner"
+    volumes:
+      - ./cloud-workspaces:/workspaces
+    depends_on:
+      - cortex-hub
+
+volumes:
+  caddy_data:
+  caddy_config:
