@@ -10,7 +10,7 @@ export function el<K extends keyof HTMLElementTagNameMap>(
 }
 
 function appendInline(parent: HTMLElement, text: string) {
-  const pattern = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\))/g;
+  const pattern = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|\[([^\]]+)\]\(([^\s)]+)\))/g;
   let last = 0;
   for (const m of text.matchAll(pattern)) {
     const idx = m.index ?? 0;
@@ -23,11 +23,30 @@ function appendInline(parent: HTMLElement, text: string) {
     } else if (tok.startsWith('*') && tok.endsWith('*')) {
       parent.append(el('em', '', tok.slice(1, -1)));
     } else if (m[2] && m[3]) {
-      const a = el('a', 'cx-link', m[2]);
-      a.href = m[3];
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      parent.append(a);
+      const label = m[2];
+      const href = m[3].trim();
+      const setLabel = (node: HTMLElement) => {
+        if (label.startsWith('`') && label.endsWith('`') && label.length > 2) {
+          node.append(el('code', 'cx-inline-code', label.slice(1, -1)));
+        } else {
+          node.textContent = label;
+        }
+      };
+      if (/^https?:\/\//i.test(href)) {
+        const a = el('a', 'cx-link');
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        setLabel(a);
+        parent.append(a);
+      } else if (/^(?:javascript|data|vbscript):/i.test(href)) {
+        parent.append(document.createTextNode(label));
+      } else {
+        const span = el('span', 'cx-link');
+        span.title = href;
+        setLabel(span);
+        parent.append(span);
+      }
     }
     last = idx + tok.length;
   }
