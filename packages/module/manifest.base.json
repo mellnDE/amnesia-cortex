@@ -1,0 +1,73 @@
+{
+  "id": "cortex",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "name": "Cortex",
+  "i18n": { "en": { "name": "Cortex" } },
+  "icon": "brain",
+  "nav": { "order": 25 },
+  "routes": ["", "session/:id", "new", "approvals", "nodes", "cloud", "settings"],
+  "slots": ["nav", "startWidget", "commands"],
+  "permissions": [
+    "vaults:read",
+    "notes:recent",
+    "notes:read",
+    "notes:write",
+    "notify"
+  ],
+  "frontend": "index.html",
+  "backend": "backend/index.mjs",
+  "widgets": [
+    {
+      "id": "active-agents",
+      "title": "Cortex Agents",
+      "i18n": { "en": { "title": "Cortex Agents" } },
+      "entry": "widget.html",
+      "defaultHeight": 240,
+      "minHeight": 150,
+      "maxHeight": 480
+    }
+  ],
+  "commands": [
+    {
+      "id": "open",
+      "title": "Öffnen",
+      "i18n": { "en": { "title": "Open" } },
+      "icon": "brain",
+      "action": { "type": "route", "path": "" },
+      "scope": "global"
+    },
+    {
+      "id": "new",
+      "title": "Neue Agent-Session",
+      "i18n": { "en": { "title": "New agent session" } },
+      "icon": "sparkles",
+      "action": { "type": "route", "path": "new" },
+      "scope": "global"
+    },
+    {
+      "id": "approvals",
+      "title": "Offene Freigaben prüfen",
+      "i18n": { "en": { "title": "Review pending approvals" } },
+      "icon": "list-checks",
+      "action": { "type": "route", "path": "approvals" },
+      "scope": "global"
+    },
+    {
+      "id": "nodes",
+      "title": "Rechner & Cloud-Worker",
+      "i18n": { "en": { "title": "Nodes & cloud workers" } },
+      "icon": "activity",
+      "action": { "type": "route", "path": "nodes" },
+      "scope": "global"
+    },
+    {
+      "id": "summary",
+      "title": "Agent-Status prüfen",
+      "i18n": { "en": { "title": "Check agent status" } },
+      "icon": "zap",
+      "action": { "type": "backend", "method": "summary" },
+      "scope": "global"
+    }
+  ]
+}

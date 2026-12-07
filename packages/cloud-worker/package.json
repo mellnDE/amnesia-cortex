@@ -1,0 +1,26 @@
+{
+  "name": "@cortex/cloud-worker",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "cortex-cloud-worker": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cortex/node": "*",
+    "@cortex/protocol": "*",
+    "ws": "^8.18.0",
+    "zod": "^3.24.2"
+  }
+}

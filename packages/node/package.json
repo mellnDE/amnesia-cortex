@@ -1,0 +1,26 @@
+{
+  "name": "@cortex/node",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "cortex-node": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cortex/hub": "*",
+    "@cortex/protocol": "*",
+    "ws": "^8.18.0",
+    "zod": "^3.24.2"
+  }
+}

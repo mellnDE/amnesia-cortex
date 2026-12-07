@@ -1,0 +1,6 @@
+# Beispiel-Caddyfile für Cortex Hub hinter HTTPS.
+# Ersetze cortex.deinedomain.de durch deine öffentliche Domain (muss mit `--hub` beim Packen übereinstimmen).
+
+cortex.deinedomain.de {
+	reverse_proxy cortex-hub:8787
+}

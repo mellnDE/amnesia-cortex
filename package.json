@@ -1,0 +1,37 @@
+{
+  "name": "amnesia-cortex",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cortex: Installable Amnesia module & remote shell/GUI for Claude Code, Codex, and Antigravity agents",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@cortex/protocol && npm run build --workspace=@cortex/hub && npm run build --workspace=@cortex/node && npm run build --workspace=@cortex/cloud-worker && npm run build --workspace=@cortex/module",
+    "typecheck": "tsc -b tsconfig.json && tsc --noEmit -p packages/module/tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "vitest run test/e2e",
+    "pack": "tsx packages/module/scripts/pack.ts",
+    "keygen": "tsx packages/module/scripts/keygen.ts",
+    "hub": "tsx packages/hub/src/cli.ts",
+    "node": "tsx packages/node/src/cli.ts",
+    "cloud-worker": "tsx packages/cloud-worker/src/cli.ts"
+  },
+  "dependencies": {
+    "esbuild": "^0.25.0",
+    "fflate": "^0.8.2",
+    "ws": "^8.18.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/ws": "^8.5.14",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  }
+}

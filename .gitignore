@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.cortex/
+data/
+keys/
+*.zip
+.env
+.DS_Store
+coverage/
